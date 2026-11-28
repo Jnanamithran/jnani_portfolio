@@ -35,13 +35,13 @@ export default function Seo({
     setMeta('property', 'og:image', SOCIAL_IMAGE);
     setMeta('property', 'og:image:width', '1200');
     setMeta('property', 'og:image:height', '630');
-    setMeta('property', 'og:image:alt', 'Portrait of Jnanamithran outdoors among plants.');
+    setMeta('property', 'og:image:alt', 'Black and white portrait of Jnanamithran M (JN4NI).');
     setMeta('name', 'twitter:card', 'summary_large_image');
     setMeta('name', 'twitter:url', canonical);
     setMeta('name', 'twitter:title', pageTitle);
     setMeta('name', 'twitter:description', description);
     setMeta('name', 'twitter:image', SOCIAL_IMAGE);
-    setMeta('name', 'twitter:image:alt', 'Portrait of Jnanamithran outdoors among plants.');
+    setMeta('name', 'twitter:image:alt', 'Black and white portrait of Jnanamithran M (JN4NI).');
 
     let canonicalLink = document.head.querySelector('link[rel="canonical"]');
     if (!canonicalLink) {

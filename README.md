@@ -22,7 +22,7 @@ product mockups. Add real screenshots where marked, and confirm the TODO fields
 for project role, outcomes, and any missing live or repository links before
 publishing those case studies as final.
 
-The build generates `public/og-image.jpg` at 1200×630 from `public/profile.jpg`.
+The build generates `public/og-image.jpg` at 1200×630 from the black and white portrait (`src/assets/photos/IMG-20261019-WA0061.jpg`).
 Replace it with approved social artwork when available, and update
 `scripts/optimize-photos.mjs` if the source changes.
 

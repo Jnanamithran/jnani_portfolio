@@ -4,7 +4,7 @@ import { extname, join, parse, resolve } from 'node:path';
 
 const sourceDirectory = resolve('src/assets/photos');
 const outputDirectory = resolve('src/assets/photos-optimized');
-const socialImageSource = resolve('public/profile.jpg');
+const socialImageSource = resolve('src/assets/photos/IMG-20261019-WA0061.jpg');
 const sourceExtensions = new Set(['.avif', '.jpeg', '.jpg', '.png', '.webp']);
 const photoPlaces = new Map([
   ['121.jpg', { name: 'Railway Platform', region: 'India' }],
@@ -26,7 +26,8 @@ await mkdir(outputDirectory, { recursive: true });
 await sharp(socialImageSource)
   .rotate()
   .resize(1200, 630, { fit: 'cover', position: sharp.strategy.attention })
-  .jpeg({ quality: 85 })
+  .grayscale()
+  .jpeg({ quality: 90 })
   .toFile(resolve('public/og-image.jpg'));
 
 const sourceFiles = (await readdir(sourceDirectory, { withFileTypes: true }))
