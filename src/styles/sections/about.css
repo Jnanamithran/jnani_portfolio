@@ -34,14 +34,15 @@
   width: 100%;
   aspect-ratio: 4 / 5;
   object-fit: cover;
-  object-position: center 25%;
+  object-position: center center;
   border-radius: 4px;
   filter: grayscale(1);
-  transition: filter 0.4s ease;
+  transition: filter 0.4s ease, transform 0.4s ease;
 }
 
 .about-portrait:hover img {
-  filter: grayscale(0);
+  filter: grayscale(1) contrast(1.05);
+  transform: scale(1.015);
 }
 
 .about-portrait figcaption {

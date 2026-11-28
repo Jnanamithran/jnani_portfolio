@@ -21,9 +21,9 @@ export default function About() {
           <figure className="about-portrait">
             <img
               src="/profile.jpg"
-              alt="Portrait of Jnani outdoors among plants"
-              width="731"
-              height="707"
+              alt="Black and white portrait of Jnanamithran M"
+              width="560"
+              height="700"
               loading="lazy"
               decoding="async"
             />
