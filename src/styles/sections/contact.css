@@ -171,27 +171,271 @@
   }
 
   .contact-submit {
+    position: relative;
     width: 100%;
+    overflow: hidden;
+    gap: 0.75rem;
+    transition: background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease, transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
   }
 
-  .contact-submit span {
-    margin-left: auto;
-    font-size: 1rem;
+  .contact-submit:active:not(:disabled) {
+    transform: scale(0.985);
   }
 
+  .contact-submit-label {
+    display: inline-flex;
+    align-items: center;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+
+  .contact-btn-icon {
+    flex-shrink: 0;
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease;
+  }
+
+  .contact-plane-icon {
+    transform-origin: center center;
+  }
+
+  .contact-submit:hover:not(:disabled) .contact-plane-icon {
+    transform: translate(3px, -3px) rotate(-10deg);
+  }
+
+  /* Loading State Shimmer & Spinner */
+  .contact-submit--loading {
+    background: linear-gradient(110deg, var(--accent) 0%, #ff8a65 40%, var(--accent) 70%, #ff7043 100%) !important;
+    background-size: 250% 100% !important;
+    animation: contactShimmer 1.8s infinite linear;
+    cursor: wait !important;
+    opacity: 0.95 !important;
+  }
+
+  .contact-spinner-icon {
+    animation: spin 0.85s infinite linear;
+  }
+
+  .contact-dots .dot {
+    display: inline-block;
+    opacity: 0.2;
+  }
+
+  .contact-dots .dot-1 {
+    animation: dotBounce 1.4s infinite ease-in-out;
+  }
+
+  .contact-dots .dot-2 {
+    animation: dotBounce 1.4s 0.2s infinite ease-in-out;
+  }
+
+  .contact-dots .dot-3 {
+    animation: dotBounce 1.4s 0.4s infinite ease-in-out;
+  }
+
+  /* Sent Celebratory State */
+  .contact-submit--sent {
+    background: #10b981 !important;
+    border-color: #10b981 !important;
+    color: #ffffff !important;
+    box-shadow: 0 0 24px rgba(16, 185, 129, 0.5) !important;
+    transform: scale(1.015);
+    animation: pulseSent 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .contact-check-icon .check-path {
+    stroke-dasharray: 24;
+    stroke-dashoffset: 24;
+    animation: drawCheck 0.45s 0.05s ease-out forwards;
+  }
+
+  /* Rich Success Card */
   .contact-success {
     display: grid;
-    min-height: 17rem;
+    min-height: 19rem;
     align-content: center;
     justify-items: start;
-    gap: 1rem;
+    gap: 1.5rem;
+    animation: successEntrance 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   }
 
-  .contact-success p {
+  .contact-success-badge {
+    position: relative;
+    width: 52px;
+    height: 52px;
+  }
+
+  .badge-core {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: rgba(16, 185, 129, 0.12);
+    border: 1.5px solid #10b981;
+    color: #10b981;
+    box-shadow: 0 0 20px rgba(16, 185, 129, 0.25);
+  }
+
+  .badge-pulse-ring {
+    position: absolute;
+    inset: -3px;
+    border-radius: 50%;
+    border: 1.5px solid #10b981;
+    opacity: 0.8;
+    animation: radarPing 2.2s infinite cubic-bezier(0, 0, 0.2, 1);
+    pointer-events: none;
+  }
+
+  .badge-pulse-ring--outer {
+    animation-delay: 0.7s;
+  }
+
+  .success-check-path {
+    stroke-dasharray: 26;
+    stroke-dashoffset: 26;
+    animation: drawCheck 0.5s 0.15s ease-out forwards;
+  }
+
+  .contact-success-content {
+    display: grid;
+    gap: 0.6rem;
+  }
+
+  .contact-success-title {
     margin: 0;
     color: var(--fg);
-    font-size: 1.25rem;
-    line-height: 1.5;
+    font-family: var(--font-display, inherit);
+    font-size: clamp(1.4rem, 3vw, 1.75rem);
+    font-weight: 600;
+    line-height: 1.25;
+  }
+
+  .contact-success-desc {
+    margin: 0;
+    max-width: 28rem;
+    color: var(--fg-muted);
+    font-size: 0.94rem;
+    line-height: 1.6;
+  }
+
+  .contact-success-dispatch {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 0.25rem;
+    padding: 0.35rem 0.75rem;
+    border-radius: 4px;
+    background: var(--surface, rgba(255, 255, 255, 0.04));
+    border: 1px solid var(--border);
+    color: var(--fg-muted);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+  }
+
+  .dispatch-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #10b981;
+    box-shadow: 0 0 6px #10b981;
+  }
+
+  .contact-reset-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-top: 0.5rem;
+    padding: 0.65rem 1.1rem;
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card, 4px);
+    color: var(--fg);
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.25s ease;
+  }
+
+  .contact-reset-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent-text);
+    background: var(--surface, rgba(255, 255, 255, 0.03));
+  }
+
+  .contact-reset-btn .reset-icon {
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .contact-reset-btn:hover .reset-icon {
+    transform: rotate(-180deg);
+  }
+
+  /* Keyframe Animations */
+  @keyframes spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @keyframes contactShimmer {
+    0% {
+      background-position: 100% 0;
+    }
+    100% {
+      background-position: -150% 0;
+    }
+  }
+
+  @keyframes dotBounce {
+    0%, 80%, 100% {
+      opacity: 0.25;
+      transform: translateY(0);
+    }
+    40% {
+      opacity: 1;
+      transform: translateY(-2px);
+    }
+  }
+
+  @keyframes drawCheck {
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @keyframes pulseSent {
+    0% {
+      transform: scale(0.97);
+    }
+    50% {
+      transform: scale(1.025);
+    }
+    100% {
+      transform: scale(1.015);
+    }
+  }
+
+  @keyframes successEntrance {
+    from {
+      opacity: 0;
+      transform: translateY(14px) scale(0.97);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  @keyframes radarPing {
+    0% {
+      transform: scale(0.9);
+      opacity: 0.8;
+    }
+    70%, 100% {
+      transform: scale(1.6);
+      opacity: 0;
+    }
   }
 
 

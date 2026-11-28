@@ -85,8 +85,15 @@ export default function Contact() {
       } catch (error) {
         console.error('Unable to save the contact form cooldown.', error);
       }
-      setStatus('success');
+
+      // Celebrate with instant 'sent' button feedback first
+      setStatus('sent');
       setValues({ name: '', email: '', message: '', website: '' });
+
+      // Smoothly transition into the success card after the checkmark finishes
+      window.setTimeout(() => {
+        setStatus('success');
+      }, 850);
     } catch (error) {
       console.error('Contact form submission failed.', error);
       const detail = error?.text || (error instanceof Error ? error.message : '');
@@ -137,10 +144,38 @@ export default function Contact() {
           <div ref={formRef} className="reveal contact-form-wrap">
             {status === 'success' ? (
               <div className="contact-success" role="status">
-                <span className="section-label">MESSAGE SENT</span>
-                <p>Thanks for reaching out. I’ll be in touch.</p>
-                <button type="button" className="text-link" onClick={() => setStatus('idle')}>
-                  Send another message <span aria-hidden="true">↗</span>
+                <div className="contact-success-badge" aria-hidden="true">
+                  <div className="badge-pulse-ring" />
+                  <div className="badge-pulse-ring badge-pulse-ring--outer" />
+                  <div className="badge-core">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                      <polyline points="20 6 9 17 4 12" className="success-check-path" />
+                    </svg>
+                  </div>
+                </div>
+
+                <div className="contact-success-content">
+                  <span className="section-label">MESSAGE DELIVERED</span>
+                  <h3 className="contact-success-title">Thanks for reaching out!</h3>
+                  <p className="contact-success-desc">
+                    Your inquiry has been sent directly to Jnanamithran. I’ll review your note and respond as soon as possible.
+                  </p>
+                  <div className="contact-success-dispatch">
+                    <span className="dispatch-dot" aria-hidden="true" />
+                    <span>Direct dispatch: <strong>jnanamithranm@gmail.com</strong></span>
+                  </div>
+                </div>
+
+                <button
+                  type="button"
+                  className="contact-reset-btn"
+                  onClick={() => {
+                    setStatus('idle');
+                    setSubmitError('');
+                  }}
+                >
+                  <span>Send another message</span>
+                  <span className="reset-icon" aria-hidden="true">↺</span>
                 </button>
               </div>
             ) : (
@@ -226,15 +261,45 @@ export default function Contact() {
 
                 <Button
                   type="submit"
-                  className="contact-submit"
-                  disabled={status === 'loading' || cooldownRemaining > 0}
+                  className={`contact-submit ${status === 'loading' ? 'contact-submit--loading' : ''} ${status === 'sent' ? 'contact-submit--sent' : ''}`}
+                  disabled={status === 'loading' || status === 'sent' || cooldownRemaining > 0}
                 >
-                  {status === 'loading'
-                    ? 'Sending…'
-                    : cooldownRemaining > 0
-                      ? `Try again in ${cooldownRemaining}s`
-                      : 'Send message'}
-                  <span aria-hidden="true">{status === 'loading' ? '···' : '↗'}</span>
+                  {status === 'loading' ? (
+                    <>
+                      <span className="contact-submit-label">
+                        Sending message
+                        <span className="contact-dots" aria-hidden="true">
+                          <span className="dot dot-1">.</span>
+                          <span className="dot dot-2">.</span>
+                          <span className="dot dot-3">.</span>
+                        </span>
+                      </span>
+                      <svg className="contact-btn-icon contact-spinner-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="3" opacity="0.25" />
+                        <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="3" strokeDasharray="36" strokeDashoffset="18" strokeLinecap="round" className="spinner-stroke" />
+                      </svg>
+                    </>
+                  ) : status === 'sent' ? (
+                    <>
+                      <span className="contact-submit-label">Message Sent!</span>
+                      <svg className="contact-btn-icon contact-check-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                        <polyline points="20 6 9 17 4 12" className="check-path" />
+                      </svg>
+                    </>
+                  ) : cooldownRemaining > 0 ? (
+                    <>
+                      <span className="contact-submit-label">Wait {cooldownRemaining}s</span>
+                      <span aria-hidden="true">⏳</span>
+                    </>
+                  ) : (
+                    <>
+                      <span className="contact-submit-label">Send message</span>
+                      <svg className="contact-btn-icon contact-plane-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                        <line x1="22" y1="2" x2="11" y2="13" />
+                        <polygon points="22 2 15 22 11 13 2 9 22 2" />
+                      </svg>
+                    </>
+                  )}
                 </Button>
               </form>
             )}
