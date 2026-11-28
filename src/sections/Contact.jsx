@@ -144,7 +144,15 @@ export default function Contact() {
                 </button>
               </div>
             ) : (
-              <form className="contact-form" onSubmit={handleSubmit} noValidate aria-busy={status === 'loading'}>
+              <form
+                className="contact-form"
+                onSubmit={handleSubmit}
+                noValidate
+                aria-busy={status === 'loading'}
+                data-gramm="false"
+                data-gramm_editor="false"
+                data-enable-grammarly="false"
+              >
                 <div className="contact-honeypot" aria-hidden="true">
                   <label htmlFor="contact-website">Leave this field empty</label>
                   <input
@@ -169,6 +177,9 @@ export default function Contact() {
                       placeholder={field.placeholder}
                       autoComplete={field.autoComplete}
                       required
+                      data-gramm="false"
+                      data-gramm_editor="false"
+                      data-enable-grammarly="false"
                       aria-invalid={Boolean(errors[field.name])}
                       aria-describedby={errors[field.name] ? `contact-${field.name}-error` : undefined}
                     />
@@ -190,6 +201,9 @@ export default function Contact() {
                     placeholder="What are you working on?"
                     rows={4}
                     required
+                    data-gramm="false"
+                    data-gramm_editor="false"
+                    data-enable-grammarly="false"
                     aria-invalid={Boolean(errors.message)}
                     aria-describedby={errors.message ? 'contact-message-error' : undefined}
                   />
