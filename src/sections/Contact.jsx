@@ -89,9 +89,14 @@ export default function Contact() {
       setValues({ name: '', email: '', message: '', website: '' });
     } catch (error) {
       console.error('Contact form submission failed.', error);
-      setSubmitError(error instanceof Error
-        ? error.message
-        : 'The message could not be sent. Please try again or email me directly.');
+      const detail = error?.text || (error instanceof Error ? error.message : '');
+      if (detail && detail.includes('Invalid grant')) {
+        setSubmitError('Email service needs authorization. Please reconnect your Gmail account in your EmailJS dashboard.');
+      } else if (detail) {
+        setSubmitError(detail);
+      } else {
+        setSubmitError('The message could not be sent. Please try again or email me directly.');
+      }
       setStatus('error');
     }
   };
