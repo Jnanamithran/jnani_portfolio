@@ -20,7 +20,10 @@ export async function sendContactMessage({ name, email, message }) {
 
   const formData = {
     name,
+    from_name: name,
+    email,
     user_email: email,
+    reply_to: email,
     subject: `Portfolio inquiry from ${name}`,
     message,
     time: currentTime,

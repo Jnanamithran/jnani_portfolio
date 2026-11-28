@@ -12,7 +12,7 @@ export default function Hero() {
           alt=""
           width="1800"
           height="1013"
-          fetchPriority="high"
+          fetchpriority="high"
           decoding="sync"
         />
       </figure>
