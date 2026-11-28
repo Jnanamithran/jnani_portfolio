@@ -61,7 +61,7 @@ export default function Footer() {
     <footer className="site-footer">
       <div className="site-footer-inner">
         <p className="footer-credit">
-          Designed &amp; Built by <span>JN4NI</span>
+          Designed &amp; Built by <span>Jnanamithran M (JN4NI)</span>
         </p>
 
         <nav className="footer-socials" aria-label="Social profiles">

@@ -212,8 +212,8 @@
   }
 
   .section-space {
-    padding-top: clamp(5.5rem, calc(9vw * var(--size-scale)), 8rem);
-    padding-bottom: clamp(5.5rem, calc(9vw * var(--size-scale)), 8rem);
+    padding-top: clamp(4rem, calc(7vw * var(--size-scale)), 7rem);
+    padding-bottom: clamp(4rem, calc(7vw * var(--size-scale)), 7rem);
   }
 
   .section-alt {
@@ -223,7 +223,9 @@
 
   .content-width {
     width: min(100%, var(--content-width));
+    padding-inline: var(--space-page);
     margin-inline: auto;
+    box-sizing: border-box;
   }
 
   .section-heading {

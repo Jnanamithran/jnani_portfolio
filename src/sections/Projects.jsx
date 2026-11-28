@@ -6,7 +6,7 @@ const [featuredProject, ...otherProjects] = projects;
 
 export default function Projects() {
   return (
-    <section id="projects" className="section-space section-alt px-6">
+    <section id="projects" className="section-space section-alt">
       <div className="content-width">
         <SectionHeading
           eyebrow="02 / Work"

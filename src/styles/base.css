@@ -1,7 +1,49 @@
 
 
 
-  :root {
+  /* Dark Theme (Default) */
+  :root,
+  :root.dark,
+  :root[data-theme='dark'] {
+    color-scheme: dark;
+    --bg: #121212;
+    --surface: #1a1a1a;
+    --bg-alt: #1e1e1e;
+    --text: #f3efe6;
+    --muted: #a9a194;
+    --border: #333333;
+    --accent: #f08a70;
+    --accent-contrast: #201613;
+    --accent-text: var(--accent);
+    --accent-hover: #f7a58f;
+    --accent-soft: rgba(240, 138, 112, 0.14);
+    --card-bg: var(--surface);
+    --fg: var(--text);
+    --fg-muted: var(--muted);
+    --content-width: 76rem;
+    --space-page: clamp(1.25rem, 5vw, 4rem);
+    --space-section: clamp(4.5rem, 8vw, 7rem);
+    --radius-card: 4px;
+    --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.3);
+    --shadow-lift: 0 20px 48px rgba(0, 0, 0, 0.4);
+    --ease-editorial: cubic-bezier(0.2, 0.7, 0.2, 1);
+    --font-display: 'Fraunces', Georgia, serif;
+    --font-body: 'Plus Jakarta Sans', Arial, sans-serif;
+    --font-mono: 'IBM Plex Mono', monospace;
+    --size-scale: 1;
+
+    /* Hero & Nav Theme Tokens */
+    --hero-bg: #121212;
+    --hero-text: #ffffff;
+    --hero-muted: #a9a194;
+    --hero-border: rgba(169, 161, 148, 0.4);
+    --hero-fade: #121212;
+    --nav-bg: #121212;
+    --nav-scrolled-bg: rgba(18, 18, 18, 0.92);
+  }
+
+  /* Light Theme */
+  :root[data-theme='light'] {
     color-scheme: light;
     --bg: #f5f0e6;
     --surface: #fffcf5;
@@ -17,52 +59,17 @@
     --card-bg: var(--surface);
     --fg: var(--text);
     --fg-muted: var(--muted);
-    --content-width: 76rem;
-    --space-page: clamp(1.25rem, 5vw, 4rem);
-    --space-section: clamp(4.5rem, 8vw, 7rem);
-    --radius-card: 4px;
     --shadow-card: 0 12px 32px rgba(37, 35, 31, 0.08);
-    --shadow-lift: 0 20px 48px rgba(37, 35, 31, 0.14);
-    --ease-editorial: cubic-bezier(0.2, 0.7, 0.2, 1);
-    --font-display: 'Fraunces', Georgia, serif;
-    --font-body: 'Plus Jakarta Sans', Arial, sans-serif;
-    --font-mono: 'IBM Plex Mono', monospace;
-    --size-scale: 1;
-  }
+    --shadow-lift: 0 20px 48px rgba(37, 35, 31, 0.12);
 
-  :root.dark,
-  :root[data-theme='dark'] {
-    color-scheme: dark;
-    --bg: #171817;
-    --surface: #232522;
-    --bg-alt: #1e201d;
-    --text: #f3efe6;
-    --muted: #c4bdb1;
-    --border: #44463f;
-    --accent: #f08a70;
-    --accent-contrast: #201613;
-    --accent-text: var(--accent);
-    --accent-hover: #f7a58f;
-    --accent-soft: rgba(240, 138, 112, 0.14);
-    --card-bg: var(--surface);
-  }
-
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme]) {
-      color-scheme: dark;
-      --bg: #171817;
-      --surface: #232522;
-      --bg-alt: #1e201d;
-      --text: #f3efe6;
-      --muted: #c4bdb1;
-      --border: #44463f;
-      --accent: #f08a70;
-      --accent-contrast: #201613;
-      --accent-text: var(--accent);
-      --accent-hover: #f7a58f;
-      --accent-soft: rgba(240, 138, 112, 0.14);
-      --card-bg: var(--surface);
-    }
+    /* Hero & Nav Theme Tokens for Light Mode */
+    --hero-bg: #f5f0e6;
+    --hero-text: #25231f;
+    --hero-muted: #5e5a52;
+    --hero-border: rgba(94, 90, 82, 0.3);
+    --hero-fade: #f5f0e6;
+    --nav-bg: #f5f0e6;
+    --nav-scrolled-bg: rgba(245, 240, 230, 0.92);
   }
 
   html {

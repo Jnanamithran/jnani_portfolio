@@ -5,16 +5,19 @@ import heroPortrait from '../assets/photos-optimized/IMG-20261019-WA0061.webp';
 export default function Hero() {
   return (
     <section id="home" className="hero-stage" aria-labelledby="hero-title">
-      <figure className="hero-portrait">
+      {/* Portrait sits outside the grid so it can bleed across the full left side */}
+      <figure className="hero-portrait" aria-hidden="true">
         <img
           src={heroPortrait}
-          alt="Black-and-white landscape portrait of Jnani looking to the right"
+          alt=""
           width="1800"
           height="1013"
           fetchPriority="high"
+          decoding="sync"
         />
       </figure>
 
+      {/* Grid contains only the right-side content column */}
       <div className="hero-grid">
         <div className="hero-content">
           <p className="hero-kicker">Full-stack developer · Computer Science &amp; Engineering · Kerala, India</p>
@@ -35,7 +38,8 @@ export default function Hero() {
           </Link>
         </div>
       </div>
-      <span className="hero-side-note" aria-hidden="true">JN4NI · SELECTED WORK</span>
+
+      <span className="hero-side-note" aria-hidden="true">JNANI · SELECTED WORK</span>
     </section>
   );
 }

@@ -97,7 +97,7 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="section-space section-alt px-6">
+    <section id="contact" className="section-space section-alt">
       <div className="content-width">
         <div ref={sectionRef} className="reveal section-heading">
           <div>

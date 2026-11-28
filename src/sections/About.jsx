@@ -28,6 +28,7 @@ export default function About() {
               decoding="async"
             />
             <figcaption>
+              <span>Jnanamithran M</span>
               <span>JN4NI</span>
               <span>KERALA, INDIA</span>
             </figcaption>

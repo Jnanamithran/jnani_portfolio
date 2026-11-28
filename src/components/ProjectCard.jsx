@@ -39,24 +39,14 @@ export default function ProjectCard({ project, featured = false }) {
 
         <h3 className="project-card-title">{project.title}</h3>
 
-        <div className="project-card-case-notes">
-          <div>
-            <span>Problem</span>
+        <p className="project-card-desc">{project.description}</p>
+
+        {featured && project.problem && (
+          <div className="project-card-highlight">
+            <span className="highlight-label">The Challenge</span>
             <p>{project.problem}</p>
           </div>
-          <div>
-            <span>What I built</span>
-            <p>{project.description}</p>
-          </div>
-          <div>
-            <span>My role</span>
-            <p className="project-card-todo">TODO: confirm</p>
-          </div>
-          <div>
-            <span>Result</span>
-            <p className="project-card-todo">TODO: add a verified outcome</p>
-          </div>
-        </div>
+        )}
 
         <div className="project-card-tags" aria-label={`${project.title} technology stack`}>
           {project.tags.map(tag => <Tag key={tag}>{tag}</Tag>)}
@@ -68,19 +58,15 @@ export default function ProjectCard({ project, featured = false }) {
               Case study <ArrowIcon />
             </Link>
           )}
-          {project.demo ? (
+          {project.demo && (
             <a className="project-action" href={project.demo} target="_blank" rel="noopener noreferrer">
               Live demo <ArrowIcon />
             </a>
-          ) : (
-            <span className="project-link-todo">Live demo · TODO</span>
           )}
-          {project.github ? (
+          {project.github && (
             <a className="project-action" href={project.github} target="_blank" rel="noopener noreferrer">
               Repository <ArrowIcon />
             </a>
-          ) : (
-            <span className="project-link-todo">Repository · TODO</span>
           )}
           {project.blog && (
             <Link className="project-action project-action-muted" to={project.blog}>

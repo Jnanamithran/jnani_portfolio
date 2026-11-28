@@ -28,7 +28,7 @@ export default function Blogs() {
   ));
 
   return (
-    <section id="blogs" className="section-space px-6">
+    <section id="blogs" className="section-space">
       <div className="content-width">
         <SectionHeading
           eyebrow="04 / Writing"
