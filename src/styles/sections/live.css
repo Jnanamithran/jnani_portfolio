@@ -1,7 +1,9 @@
 .activity-card {
   border: 1px solid var(--border);
+  border-radius: var(--radius-card);
   padding: clamp(1.25rem, 3vw, 2rem);
   background: var(--surface);
+  box-shadow: var(--shadow-card);
 }
 
 .activity-card-heading {
@@ -29,22 +31,228 @@
   line-height: 1.12;
 }
 
-.activity-chart {
+/* ── Summary Stats & Granularity Toggle ───────────────────────────────── */
+.activity-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+  margin-bottom: 1.1rem;
+}
+
+.activity-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem 2.25rem;
+}
+
+.activity-stat {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.activity-stat-value {
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.5vw, 1.75rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.activity-stat-label {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.activity-toggle {
+  display: inline-flex;
   border: 1px solid var(--border);
-  padding: 1rem;
+  border-radius: var(--radius-card);
+  padding: 0.2rem;
   background: var(--bg);
 }
 
-.activity-chart img {
+.activity-toggle-btn {
+  min-height: 32px;
+  border: 0;
+  border-radius: 2px;
+  padding: 0.3rem 0.75rem;
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.activity-toggle-btn:hover:not(.is-active) {
+  color: var(--text);
+}
+
+.activity-toggle-btn.is-active {
+  background: var(--accent);
+  color: var(--accent-contrast);
+}
+
+/* ── Interactive Graph Stage ──────────────────────────────────────────── */
+.activity-chart {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  padding: clamp(0.85rem, 2vw, 1.25rem);
+  background: var(--bg);
+}
+
+.activity-graph-stage {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.activity-readout {
+  display: flex;
+  min-height: 1.5rem;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.03em;
+}
+
+.activity-readout-dot {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--accent);
+}
+
+.activity-readout-date {
+  color: var(--text);
+  font-weight: 500;
+}
+
+.activity-readout-count {
+  border: 1px solid var(--border);
+  border-radius: 9999px;
+  padding: 0.12rem 0.55rem;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.activity-readout-hint {
+  color: var(--muted);
+}
+
+.activity-svg {
   display: block;
   width: 100%;
-  min-width: 0;
   height: auto;
+  overflow: visible;
+  touch-action: pan-y;
+  cursor: crosshair;
+  outline: none;
+}
+
+.activity-svg:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.activity-grid-line {
+  stroke: var(--border);
+  stroke-dasharray: 3 4;
+  stroke-width: 1;
+}
+
+.activity-axis-baseline {
+  stroke: var(--border);
+  stroke-width: 1.2;
+}
+
+.activity-axis-text {
+  fill: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  user-select: none;
+}
+
+.activity-area-path {
+  animation: activityFadeIn 0.55s var(--ease-editorial) forwards;
+}
+
+.activity-line-path {
+  stroke-dasharray: 2400;
+  stroke-dashoffset: 2400;
+  animation: activityDrawLine 0.9s var(--ease-editorial) forwards;
+}
+
+.activity-node {
+  fill: var(--bg);
+  stroke: var(--accent);
+  stroke-width: 2;
+  transition: r 0.18s ease, fill 0.18s ease;
+}
+
+.activity-node.is-active {
+  fill: var(--accent);
+}
+
+.activity-crosshair {
+  pointer-events: none;
+}
+
+.activity-crosshair-line {
+  stroke: var(--accent);
+  stroke-dasharray: 3 3;
+  stroke-opacity: 0.55;
+  stroke-width: 1.25;
+}
+
+.activity-point-halo {
+  fill: var(--accent);
+  fill-opacity: 0.22;
+}
+
+.activity-point-core {
+  fill: var(--accent);
+  stroke: var(--bg);
+  stroke-width: 2;
+}
+
+/* ── Loading Skeleton ─────────────────────────────────────────────────── */
+.activity-skeleton {
+  position: relative;
+  height: 220px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: var(--surface);
+}
+
+.activity-skeleton-wave {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--accent-soft) 50%,
+    transparent 100%
+  );
+  transform: translateX(-100%);
+  animation: activityShimmer 1.5s infinite ease-in-out;
 }
 
 .activity-caption,
 .activity-state {
-  margin: 0.8rem 0 0;
+  margin: 0.85rem 0 0;
   color: var(--muted);
   font-size: 0.82rem;
   line-height: 1.6;
@@ -55,9 +263,42 @@
   text-underline-offset: 0.2em;
 }
 
-@media (max-width: 560px) {
+@keyframes activityDrawLine {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes activityFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes activityShimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@media (max-width: 640px) {
   .activity-card-heading {
     flex-direction: column;
     gap: 0.5rem;
+  }
+
+  .activity-stats {
+    gap: 1rem 1.5rem;
+  }
+
+  .activity-axis-hide-sm {
+    display: none;
+  }
+
+  .activity-skeleton {
+    height: 170px;
   }
 }
