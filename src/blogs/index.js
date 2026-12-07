@@ -12,17 +12,6 @@ export const blogs = [
     featured: true,
   },
   {
-    slug: 'project-leafyloop-ecommerce',
-    file: 'project-leafyloop-ecommerce.md',
-    title: 'Project LeafyLoop: Building an E-commerce Platform for Kerala’s Plant Lovers',
-    category: 'Full Stack Development',
-    date: '2026-04-04',
-    description:
-      'Region-aware shipping, payment integration, and mobile-first shopping for a local plant store.',
-    tags: ['Full-Stack', 'E-commerce', 'React', 'Node.js', 'MongoDB', 'Razorpay'],
-    readTime: '12 min read',
-  },
-  {
     slug: 'project-viper-autonomous-ndt',
     file: 'project-viper-autonomous-ndt.md',
     title: 'Project V.I.P.E.R.: Autonomous NDT in Subterranean Environments',

@@ -58,7 +58,7 @@
   gap: 1.1rem;
 }
 
-/* ── Standard Grid Cards (LeafyLoop, V.I.P.E.R, etc.) ───────────────── */
+/* ── Standard Grid Cards (V.I.P.E.R, etc.) ───────────────── */
 .project-card:not(.project-card-featured) .project-card-art {
   padding: 1.25rem 1.25rem 0;
   background: var(--bg-alt);

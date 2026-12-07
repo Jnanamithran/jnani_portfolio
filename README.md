@@ -10,7 +10,7 @@ reduced-motion preferences.
 - **Home** — introduction and links to work and contact.
 - **About** — a concise introduction, profile photograph, location, and current
   learning interests.
-- **Work** — EKIP, LeafyLoop, V.I.P.E.R., Interactive Wedding Invite, and
+- **Work** — EKIP, V.I.P.E.R., Interactive Wedding Invite, and
   ToothSavvy. EKIP has a dedicated case study at `/projects/ekip`.
 - **Writing** — existing technical articles with category filters and reading
   details.

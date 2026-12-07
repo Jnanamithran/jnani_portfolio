@@ -76,58 +76,6 @@ function EkipVisual() {
   );
 }
 
-/* ── LeafyLoop: Kerala Plant E-commerce ───────────────────────────── */
-function LeafyLoopVisual() {
-  return (
-    <svg viewBox="0 0 480 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" className="pv-svg">
-      <rect width="480" height="300" fill="#0d110d"/>
-      {/* Header */}
-      <rect width="480" height="40" fill="#111811"/>
-      <text x="20" y="25" fill="#5a9a5a" fontSize="12" fontFamily="monospace" fontWeight="700" letterSpacing="1">🌿 LeafyLoop</text>
-      <text x="380" y="25" fill="#888" fontSize="8" fontFamily="monospace">🛒 Cart (3)</text>
-      {/* Hero banner */}
-      <rect x="12" y="48" width="456" height="70" rx="2" fill="#141e14"/>
-      <text x="30" y="72" fill="#5a9a5a" fontSize="8" fontFamily="monospace" letterSpacing="1">FEATURED COLLECTION · KERALA NATIVES</text>
-      <text x="30" y="90" fill="#e8f5e8" fontSize="15" fontFamily="Georgia, serif" fontStyle="italic">Rare plants, delivered fresh.</text>
-      <text x="30" y="107" fill="#5a9a5a" fontSize="8" fontFamily="monospace">Free shipping across Kerala · Razorpay Secure Checkout</text>
-      {/* Product grid */}
-      {[
-        { x: 12, name: 'Monstera Deliciosa', price: '₹850', tag: 'Bestseller', color: '#3a7a3a' },
-        { x: 128, name: 'Fiddle Leaf Fig', price: '₹1,200', tag: 'Indoor', color: '#4a8a4a' },
-        { x: 244, name: 'Peace Lily', price: '₹450', tag: 'Air Purifier', color: '#3a6a3a' },
-        { x: 360, name: 'Snake Plant', price: '₹620', tag: 'Low Care', color: '#2a5a2a' },
-      ].map(({ x, name, price, tag, color }) => (
-        <g key={name}>
-          <rect x={x} y="126" width="108" height="130" rx="2" fill="#141e14" stroke="#1e2e1e" strokeWidth="0.5"/>
-          {/* Plant illustration */}
-          <rect x={x} y="126" width="108" height="70" rx="2" fill={color + '33'}/>
-          <ellipse cx={x + 54} cy="176" rx="22" ry="14" fill={color + '66'}/>
-          <ellipse cx={x + 54} cy="162" rx="14" ry="20" fill={color + '88'}/>
-          <ellipse cx={x + 42} cy="168" rx="10" ry="16" fill={color + '99'}/>
-          <ellipse cx={x + 66} cy="168" rx="10" ry="16" fill={color + '99'}/>
-          <ellipse cx={x + 54} cy="156" rx="8" ry="14" fill={color + 'cc'}/>
-          {/* Pot */}
-          <rect x={x + 46} y="186" width="16" height="8" rx="1" fill="#5a4a3a"/>
-          {/* Info */}
-          <rect x={x + 6} y="130" width="40" height="11" rx="8" fill={color}/>
-          <text x={x + 10} y="139" fill="#fff" fontSize="6.5" fontFamily="monospace">{tag}</text>
-          <text x={x + 6} y="210" fill="#c8e8c8" fontSize="7.5" fontFamily="monospace">{name.split(' ')[0]}</text>
-          <text x={x + 6} y="220" fill="#888" fontSize="6.5" fontFamily="monospace">{name.split(' ').slice(1).join(' ')}</text>
-          <text x={x + 6} y="233" fill="#5a9a5a" fontSize="10" fontFamily="monospace" fontWeight="700">{price}</text>
-          <rect x={x + 6} y="240" width="96" height="12" rx="2" fill="#2a5a2a"/>
-          <text x={x + 54} y="249.5" fill="#c8e8c8" fontSize="7" fontFamily="monospace" textAnchor="middle">Add to cart</text>
-        </g>
-      ))}
-      {/* Shipping banner */}
-      <rect x="12" y="260" width="456" height="30" rx="2" fill="#141e14" stroke="#1e3e1e" strokeWidth="0.5"/>
-      <text x="80" y="279" fill="#5a9a5a" fontSize="8" fontFamily="monospace">📦 Palakkad</text>
-      <text x="200" y="279" fill="#5a9a5a" fontSize="8" fontFamily="monospace">📦 Thrissur</text>
-      <text x="300" y="279" fill="#5a9a5a" fontSize="8" fontFamily="monospace">📦 Kozhikode</text>
-      <text x="20" y="279" fill="#888" fontSize="7" fontFamily="monospace">Ships to:</text>
-    </svg>
-  );
-}
-
 /* ── V.I.P.E.R.: Pipe Inspection Robot ────────────────────────────── */
 function ViperVisual() {
   return (
@@ -371,7 +319,6 @@ function ToothSavvyVisual() {
 /* ── Dispatcher ─────────────────────────────────────────────────────── */
 const VISUALS = {
   ekip: EkipVisual,
-  leafyloop: LeafyLoopVisual,
   viper: ViperVisual,
   'wedding-invite': WeddingVisual,
   toothsavvy: ToothSavvyVisual,
@@ -379,7 +326,6 @@ const VISUALS = {
 
 const MOCK_URLS = {
   ekip: 'ekip.internal / enterprise-search',
-  leafyloop: 'leafyloop.store / kerala',
   viper: 'viper.local / crawler-telemetry',
   'wedding-invite': 'rahul-priya.wedding / rsvp',
   toothsavvy: 'toothsavvy.clinic / appointments',

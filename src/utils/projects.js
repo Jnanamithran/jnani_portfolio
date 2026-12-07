@@ -15,18 +15,6 @@ export const projects = [
     blog: '/blog/ekip-enterprise-knowledge-intelligence',
   },
   {
-    id: 'leafyloop',
-    title: 'LeafyLoop',
-    category: 'E-COMMERCE',
-    problem: 'Plant shoppers need clear delivery options that account for where they live.',
-    description:
-      'An e-commerce platform for Kerala’s plant lovers, with region-aware shipping and Razorpay checkout.',
-    tags: ['React', 'Node.js', 'MongoDB', 'Razorpay', 'Redux'],
-    visual: 'leafyloop',
-    github: 'https://github.com/Jnanamithran/leafyloop',
-    blog: '/blog/project-leafyloop-ecommerce',
-  },
-  {
     id: 'viper',
     title: 'V.I.P.E.R.',
     category: 'ROBOTICS · INSPECTION',
